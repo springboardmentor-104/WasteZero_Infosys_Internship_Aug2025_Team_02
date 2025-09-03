@@ -6,7 +6,7 @@ import axios from "axios";
 export default function VerifyOTP() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { email } = location.state || {};
+  const { email, mode } = location.state || {};
 
   const [otp, setOtp] = useState("");
   const [message, setMessage] = useState("");
@@ -16,13 +16,23 @@ export default function VerifyOTP() {
     setMessage("");
 
     try {
+      // Call backend verify endpoint
       const res = await axios.post("http://localhost:5000/api/auth/verify-otp", { email, otp });
+      console.log("Email:", email, "OTP:", otp);
       setMessage(res.data.message);
 
-      // Redirect to dashboard after OTP verification
-      setTimeout(() => {
-        navigate("/dashboard");
-      }, 1500);
+      if (mode === "register") {
+        // ✅ Registration flow → go to dashboard
+        setTimeout(() => {
+          navigate("/dashboard");
+        }, 1500);
+      } else if (mode === "reset") {
+        // ✅ Password reset flow → redirect to ResetPassword page
+         //localStorage.setItem("resetToken", res.data.resetToken);
+        setTimeout(() => {
+          navigate("/reset-password", { state: {email} });
+        }, 1000);
+      }
     } catch (err) {
       setMessage(err.response?.data?.message || "OTP verification failed");
     }
@@ -37,9 +47,9 @@ export default function VerifyOTP() {
         </h1>
         <h2 className="text-3xl font-extrabold text-gray-800 mb-4">Verify Your Email</h2>
         <p className="text-gray-600 mb-8">
-          Enter the OTP sent to your email to complete the registration process.<br />
-          WasteZero connects volunteers, NGOs, and administrators to schedule pickups,
-          manage recycling opportunities, and make a positive impact on our environment.
+          {mode === "register"
+            ? "Enter the OTP sent to your email to complete registration."
+            : "Enter the OTP sent to your email to reset your password."}
         </p>
       </div>
 
@@ -66,16 +76,6 @@ export default function VerifyOTP() {
           >
             Verify OTP
           </button>
-
-          <p className="text-sm text-gray-600 text-center">
-            Didn’t receive the OTP?{" "}
-            <button
-              onClick={() => window.location.reload()}
-              className="text-green-600 font-semibold"
-            >
-              Resend
-            </button>
-          </p>
         </form>
       </div>
     </div>

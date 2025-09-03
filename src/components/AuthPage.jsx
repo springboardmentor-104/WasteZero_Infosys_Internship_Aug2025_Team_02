@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
-import { FaUser, FaEnvelope, FaLock, FaMapMarkerAlt, FaRecycle } from "react-icons/fa";
+import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaMapMarkerAlt,
+  FaRecycle,
+} from "react-icons/fa";
 import axios from "axios";
 
 export default function AuthPage() {
@@ -57,7 +63,7 @@ export default function AuthPage() {
       });
 
       // Redirect to VerifyOTP page with email
-      navigate("/verifyotp", { state: { email: signupData.email } });
+      navigate("/verify-otp", { state: { email: signupData.email , mode: "register"} });
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");
     }
@@ -114,7 +120,9 @@ export default function AuthPage() {
               className="w-30 h-30 mb-2 rounded-xl"
             />
             <h3 className="font-semibold text-gray-700">Schedule Pickups</h3>
-            <p className="text-sm text-gray-500">Easily arrange waste collection.</p>
+            <p className="text-sm text-gray-500">
+              Easily arrange waste collection.
+            </p>
           </div>
           <div className="flex flex-col items-center text-center">
             <img
@@ -123,7 +131,9 @@ export default function AuthPage() {
               className="w-30 h-30 mb-2 rounded-xl"
             />
             <h3 className="font-semibold text-gray-700">Track Impact</h3>
-            <p className="text-sm text-gray-500">Monitor your environmental contribution.</p>
+            <p className="text-sm text-gray-500">
+              Monitor your environmental contribution.
+            </p>
           </div>
           <div className="flex flex-col items-center text-center">
             <img
@@ -168,10 +178,14 @@ export default function AuthPage() {
         {/* Signup */}
         {tab === "signup" && (
           <form className="space-y-2" onSubmit={handleSignupSubmit}>
-            {message && <p className="text-green-700 font-semibold">{message}</p>}
+            {message && (
+              <p className="text-green-700 font-semibold">{message}</p>
+            )}
             {error && <p className="text-red-600 font-semibold">{error}</p>}
-<h2 className="text-2xl font-bold mb-1">Create an Account </h2>
-            <p className="text-gray-500 mb-4">Join WasteZero today and help us build a greener tomorrow</p>
+            <h2 className="text-2xl font-bold mb-1">Create an Account </h2>
+            <p className="text-gray-500 mb-4">
+              Join WasteZero today and help us build a greener tomorrow
+            </p>
 
             <div className="flex items-center border rounded-md px-3">
               <FaUser className="text-gray-500 mr-2" />
@@ -286,10 +300,14 @@ export default function AuthPage() {
         {/* Login */}
         {tab === "login" && (
           <form className="space-y-2 " onSubmit={handleLoginSubmit}>
-            {message && <p className="text-green-700 font-semibold">{message}</p>}
+            {message && (
+              <p className="text-green-700 font-semibold">{message}</p>
+            )}
             {error && <p className="text-red-600 font-semibold">{error}</p>}
- <h2 className="text-2xl font-bold mb-3">Welcome Back </h2>
-            <p className="text-gray-500 mb-5">Log in to continue your journey with WasteZero</p>
+            <h2 className="text-2xl font-bold mb-3">Welcome Back </h2>
+            <p className="text-gray-500 mb-5">
+              Log in to continue your journey with WasteZero
+            </p>
 
             <div className="flex items-center border rounded-md mt-3">
               <FaEnvelope className="text-gray-500 ml-3" />
@@ -313,6 +331,14 @@ export default function AuthPage() {
                 onChange={handleLoginChange}
                 className="w-full p-2 focus:outline-none"
               />
+            </div>
+            <div className="flex justify-between items-center mt-2">
+              <a
+                href="/forgot-password"
+                className="text-sm text-green-600 hover:underline"
+              >
+                Forgot Password?
+              </a>
             </div>
 
             <button
